@@ -39,7 +39,7 @@ const hoje=new Date();$('data').min=hoje.toISOString().slice(0,10);
 function update(){chips('cidade',['Atendimento com a Elô'],'cidade');chips('prof',['Elô'],'prof');chips('periodo',['Manhã','Tarde'],'periodo');chips('primeira',['Sim','Não'],'primeira');
 document.querySelectorAll('.proc').forEach((c,i)=>c.classList.toggle('sel',i===sel.proc));$('proc').value=sel.proc;
 const p=procs[sel.proc],data=$('data').value?new Date($('data').value+'T12:00').toLocaleDateString('pt-BR'):'a combinar';
-$('resumo').innerHTML=`<b>${p.n}</b> · ${money(p.p)}<br>${sel.cidade} · com ${sel.prof}<br>${data} · período da ${sel.periodo.toLowerCase()}${$('nome').value?'<br>Cliente: '+$('nome').value:''}`;
+$('resumo').innerHTML=`<b>${p.n}</b> · ${money(p.p)}<br>${sel.cidade}<br>${data} · período da ${sel.periodo.toLowerCase()}${$('nome').value?'<br>Cliente: '+$('nome').value:''}`;
 $('barPrice').textContent=money(p.p);
 localStorage.setItem('larissaDemo',JSON.stringify({sel,nome:$('nome').value,objetivo:$('objetivo').value,data:$('data').value}))}
 function openMsg(text){$('msg').textContent=text;$('wa').href='https://wa.me/5528999623867?text='+encodeURIComponent(text);$('dlg').showModal()}
